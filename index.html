@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeakForm | Built for Performance</title>
+    <style>
+        :root {
+            --brand-green: #a4cf30;
+            --brand-blue: #4da8da;
+            --bg-black: #050505;
+            --card-gray: #1a1a1a;
+            --text-white: #ffffff;
+            --text-muted: #cccccc;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            scroll-behavior: smooth;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(0,0,0,0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -1px; }
+        .logo span { color: var(--brand-green); }
+
+        nav ul { display: flex; list-style: none; gap: 25px; margin: 0; }
+        nav a { text-decoration: none; color: white; text-transform: uppercase; font-size: 0.8rem; font-weight: 600; opacity: 0.8; }
+        nav a:hover { opacity: 1; border-bottom: 2px solid var(--brand-green); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 60px 8%;
+            min-height: 80vh;
+        }
+
+        .hero-text { flex: 1; min-width: 300px; }
+        .hero-text h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; margin: 0 0 20px 0; font-weight: 900; }
+        .hero-text p { font-size: 1.1rem; color: var(--text-muted); max-width: 500px; margin-bottom: 30px; }
+        
+        .hero-img { flex: 1; min-width: 300px; text-align: center; }
+        .hero-img img { width: 100%; max-width: 600px; border-radius: 10px; }
+
+        .btn-green {
+            background: var(--brand-green);
+            color: black;
+            padding: 16px 35px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* --- PRODUCT GRID SECTION --- */
+        .products-section { padding: 80px 8%; text-align: center; }
+        .products-section h2 { font-size: 2rem; margin-bottom: 40px; text-transform: uppercase; }
+
+        .product-card-horizontal {
+            display: flex;
+            background: white;
+            color: black;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            align-items: center;
+            text-align: left;
+        }
+
+        .product-card-horizontal img { width: 40%; object-fit: cover; }
+        .product-info { padding: 40px; flex: 1; }
+        .product-info h3 { font-size: 1.8rem; margin-top: 0; }
+        .price-tag { font-size: 1.5rem; font-weight: bold; margin-left: 20px; }
+
+        .btn-buy {
+            background: var(--brand-blue);
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        /* --- PRICING SECTION --- */
+        .pricing { padding: 80px 8%; text-align: center; background: #000; }
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .card {
+            border: 1px solid #333;
+            padding: 40px 25px;
+            border-radius: 10px;
+            transition: 0.3s;
+            text-align: left;
+        }
+
+        .card.popular { border: 2px solid var(--brand-green); position: relative; }
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--brand-green);
+            color: black;
+            padding: 4px 15px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .card h3 { color: var(--brand-green); margin-top: 0; }
+        .card .price { font-size: 2.2rem; font-weight: bold; margin: 15px 0; }
+        .card ul { list-style: none; padding: 0; color: var(--text-muted); font-size: 0.9rem; }
+        .card li { margin-bottom: 10px; }
+        .card li::before { content: "✓ "; color: var(--brand-green); margin-right: 10px; }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 40px 8%;
+            border-top: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .socials img { width: 24px; margin-right: 15px; filter: invert(1); }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Peak<span>Form</span></div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#product">Product</a></li>
+            <li><a href="#plans">Plans</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h1>TRAIN <br><span style="color:var(--brand-green)">SMARTER.</span><br> LIVE <br><span style="color:var(--brand-green)">STRONGER.</span></h1>
+            <p>PeakForm combines smart tracking, personalized workouts, and performance gear to help you reach your best self.</p>
+            <button class="btn-green">Get Started</button>
+        </div>
+        <div class="hero-img">
+            <img src="https://via.placeholder.com/600x400/1a1a1a/ffffff?text=Athlete+Image" alt="Athlete">
+        </div>
+    </section>
+
+    <section class="products-section" id="product">
+        <h2 style="color: var(--brand-blue)">Our Products</h2>
+        
+        <div class="product-card-horizontal">
+            <img src="https://via.placeholder.com/400x300/dddddd/000000?text=Pro+Kit" alt="Pro Kit">
+            <div class="product-info">
+                <h3>PeakForm ProKit</h3>
+                <p>The PeakForm Pro Kit is a complete bundle that includes a smartwatch, earpiece, and heart monitor all designed to work with the app.</p>
+                <button class="btn-buy">Add To Cart</button>
+                <span class="price-tag">$89.99</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="plans">
+        <p style="color: var(--brand-green); margin-bottom:0;">Plan For Your Goal</p>
+        <h1 style="margin-top: 10px;">Choose Your Goal</h1>
+
+        <div class="price-grid">
+            <div class="card">
+                <h3>BASIC</h3>
+                <div class="price">$0.00 <span style="font-size: 1rem; opacity: 0.5;">/ Month</span></div>
+                <ul>
+                    <li>App Tracking</li>
+                    <li>Basic Workouts</li>
+                    <li>Progress Insights</li>
+                    <li>Basic injury detection</li>
+                </ul>
+            </div>
+
+            <div class="card popular">
+                <div class="popular-badge">Most Popular</div>
+                <h3>PRO</h3>
+                <div class="price">$9.99 <span style="font-size: 1rem; opacity: 0.5;">/ Month</span></div>
+                <ul>
+                    <li>Full AI motion analysis</li>
+                    <li>Real-time coaching (audio)</li>
+                    <li>Personalized workout plans</li>
+                    <li>Advanced performance tracking</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>ELITE</h3>
+                <div class="price">$19.99 <span style="font-size: 1rem; opacity: 0.5;">/ Month</span></div>
+                <ul>
+                    <li>Everything in Pro</li>
+                    <li>Injury risk detection</li>
+                    <li>Fatigue & recovery insights</li>
+                    <li>Injury history personalization</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div>&copy; 2026 PeakForm. All rights reserved.</div>
+        <div class="socials">
+            <span>IG</span> | <span>FB</span> | <span>YT</span>
+        </div>
+        <div style="opacity: 0.5;">This is a student project</div>
+    </footer>
+
+</body>
+</html>
